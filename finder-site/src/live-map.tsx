@@ -22,7 +22,7 @@ const iconeVoce = divIcon({
   className: '',
   iconSize: [44, 44],
   iconAnchor: [22, 37],
-  html: `<div class="found-alvo"><span class="found-onda"></span><span class="found-onda d2"></span><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="found-pin-mapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FA584"/><stop offset="1" stop-color="#6CC160"/></linearGradient></defs><path class="found-pin" d="${PIN}" fill="url(#found-pin-mapa)"/><rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="#1E2320"/><rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill="#FFFFFF"/></svg></div>`,
+  html: `<div class="found-alvo"><span class="found-onda"></span><span class="found-onda d2"></span><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="found-pin-mapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C979B8"/><stop offset="1" stop-color="#F8A787"/></linearGradient></defs><path class="found-pin" d="${PIN}" fill="url(#found-pin-mapa)"/><rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="#2A1848"/><rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill="#FFFFFF"/></svg></div>`,
 });
 
 // A família (responsável): círculo no tom do botão principal, com ícone de pessoas.
@@ -58,13 +58,13 @@ export function LiveMap({ finder, responsible }: { finder?: Point; responsible?:
     <div className="mapa-found superficie-cartao relative isolate h-72 w-full overflow-hidden rounded-[28px] bg-background" aria-label="Mapa das localizações compartilhadas">
       {/* Selo "ao vivo": a posição é atualizada a cada poucos segundos. */}
       <span className="absolute left-3 top-3 z-[500] inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-bold text-card-foreground shadow-[0_4px_14px_rgb(0_0_0/0.16)]">
-        <span className="size-2 animate-pulse rounded-full bg-[#6CC160]" aria-hidden="true" />
+        <span className="size-2 animate-pulse rounded-full bg-[#F8A787]" aria-hidden="true" />
         Ao vivo
       </span>
       <MapContainer center={center} zoom={finder || responsible ? 16 : 4} scrollWheelZoom={false} attributionControl>
         <TileLayer attribution={ATRIBUICAO} url={URL_TILES} maxZoom={19} />
         <AjustarEnquadramento finder={finder} responsible={responsible} />
-        {linha && <Polyline positions={linha} pathOptions={{ color: '#3FA584', weight: 3, opacity: 0.9, dashArray: '2 8', lineCap: 'round' }} />}
+        {linha && <Polyline positions={linha} pathOptions={{ color: '#C979B8', weight: 3, opacity: 0.9, dashArray: '2 8', lineCap: 'round' }} />}
         {finder && (
           <Marker position={[finder.lat, finder.lng]} icon={iconeVoce} keyboard={false}>
             <Tooltip permanent direction="top" offset={[0, -32]} className="found-tip">Você</Tooltip>

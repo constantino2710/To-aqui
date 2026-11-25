@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { conectarSessao, desconectarSessao, useEventoSessao } from './canal-sessao';
+import { CenarioPalmeiras } from './cenario';
 import { Chat } from './chat';
 import { FoundLogo } from './found-logo';
 import { LiveMap } from './live-map';
@@ -441,6 +442,7 @@ export function App() {
   return (
     // Com o chat ativo, o fim da página ganha espaço para o FAB não cobrir nada.
     <main className={cn('mx-auto flex min-h-screen w-full max-w-[34rem] flex-col gap-6 px-6 py-6', ativo && 'pb-28')}>
+      <CenarioPalmeiras />
       {/* A marca em destaque: é ela que diz a quem encontrou o QR que o link é confiável. */}
       <header className="flex animate-fade-up items-center justify-between gap-4 px-2 pb-2 pt-4">
         <FoundLogo size={56} />
@@ -477,7 +479,7 @@ export function App() {
           <span
             className={cn(
               'relative m-2 grid size-16 place-items-center rounded-full',
-              encerrado ? 'bg-gradient-to-br from-[#3FA584] to-[#6CC160] text-primary' : 'bg-secondary text-secondary-foreground',
+              encerrado ? 'bg-gradient-to-br from-[#C979B8] to-[#F8A787] text-primary' : 'bg-secondary text-secondary-foreground',
             )}
             aria-hidden="true"
           >

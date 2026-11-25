@@ -276,7 +276,7 @@ export function Chat({ finderToken, aoEncerrar }: ChatProps) {
         {naoLidas > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-[#3FA584] to-[#6CC160] px-1 text-sm font-bold leading-5 text-white"
+            className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-[#C979B8] to-[#F8A787] px-1 text-sm font-bold leading-5 text-white"
           >
             {naoLidas > 9 ? '9+' : naoLidas}
           </span>

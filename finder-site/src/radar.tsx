@@ -16,12 +16,12 @@ export function Radar() {
       <svg viewBox="0 0 350 190" className="block h-auto w-full">
         <defs>
           <linearGradient id={`${id}pin`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#3FA584" />
-            <stop offset="1" stopColor="#6CC160" />
+            <stop offset="0" stopColor="#C979B8" />
+            <stop offset="1" stopColor="#F8A787" />
           </linearGradient>
           <radialGradient id={`${id}brilho`} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#6CC160" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#6CC160" stopOpacity="0" />
+            <stop offset="0" stopColor="#F8A787" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#F8A787" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -52,16 +52,16 @@ export function Radar() {
 
         {/* Pin do Found no centro (símbolo da marca). */}
         <g transform="translate(147 70) scale(1.17)">
-          <rect width="48" height="48" rx="14" fill="#1E2320" />
+          <rect width="48" height="48" rx="14" fill="#2A1848" />
           <path d={PIN} fill={`url(#${id}pin)`} />
-          <rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="#1E2320" />
+          <rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="#2A1848" />
           <rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill="#FFFFFF" />
         </g>
       </svg>
 
       {/* Selo na base, como no mapa do app. */}
       <span className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-card px-4 py-1.5 text-sm font-semibold text-card-foreground shadow-[0_4px_14px_rgb(0_0_0/0.12)]">
-        <span className="size-2 rounded-full bg-[#6CC160]" />
+        <span className="size-2 rounded-full bg-[#F8A787]" />
         Localização só com o seu sim
       </span>
     </div>

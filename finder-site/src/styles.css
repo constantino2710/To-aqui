@@ -9,44 +9,44 @@
    --------------------------------------------------------------------------- */
 @layer base {
   :root {
-    --background: 90 7% 95%;
-    --foreground: 144 8% 13%;
+    --background: 260 27% 96%;
+    --foreground: 263 50% 19%;
 
     --card: 0 0% 100%;
-    --card-gradient: 147 33% 94%;
-    --field-gradient-from: 96 14% 93%;
-    --field-gradient-to: 212 30% 92%;
-    --toggle-track: 108 7% 87%;
+    --card-gradient: 270 60% 95%;
+    --field-gradient-from: 270 24% 94%;
+    --field-gradient-to: 218 57% 93%;
+    --toggle-track: 263 16% 88%;
     --warning: 26 86% 38%;
     --warning-soft: 29 81% 94%;
-    --card-foreground: 144 8% 13%;
+    --card-foreground: 263 50% 19%;
 
-    --primary: 144 8% 13%;
+    --primary: 246 79% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 154 40% 92%;
-    --secondary-foreground: 160 60% 30%;
+    --secondary: 259 70% 95%;
+    --secondary-foreground: 266 39% 38%;
 
-    --muted: 90 8% 90%;
-    --muted-foreground: 143 4% 40%;
+    --muted: 262 20% 92%;
+    --muted-foreground: 261 10% 41%;
 
-    --accent: 154 40% 92%;
-    --accent-foreground: 160 60% 30%;
+    --accent: 259 70% 95%;
+    --accent-foreground: 266 39% 38%;
 
     --destructive: 358 70% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 160 60% 30%;
+    --success: 266 39% 38%;
     --success-foreground: 0 0% 100%;
 
-    --border: 105 8% 91%;
-    --input: 105 8% 91%;
-    --ring: 161 45% 45%;
+    --border: 262 20% 92%;
+    --input: 262 20% 92%;
+    --ring: 246 79% 60%;
 
     --radius: 1.375rem;
 
     /* Sombra leve dos cartões (mesma do app: theme.shadow). */
-    --shadow: 144 8% 13% / 0.08;
+    --shadow: 263 50% 19% / 0.08;
 
   }
 
@@ -54,78 +54,78 @@
      "escuro" no botão do topo (classe no <html>). Os dois blocos são iguais. */
   @media (prefers-color-scheme: dark) {
     :root:not(.light) {
-      --background: 150 10% 8%;
-      --foreground: 90 7% 95%;
+      --background: 261 47% 9%;
+      --foreground: 260 27% 96%;
 
-      --card: 144 8% 12%;
-      --card-gradient: 154 17% 16%;
-      --field-gradient-from: 146 9% 15%;
-      --field-gradient-to: 215 22% 15%;
-      --toggle-track: 147 7% 25%;
+      --card: 259 42% 14%;
+      --card-gradient: 263 50% 19%;
+      --field-gradient-from: 259 33% 16%;
+      --field-gradient-to: 227 30% 17%;
+      --toggle-track: 261 23% 26%;
       --warning: 31 87% 72%;
       --warning-soft: 33 42% 16%;
-      --card-foreground: 90 7% 95%;
+      --card-foreground: 260 27% 96%;
 
-      --primary: 90 7% 95%;
-      --primary-foreground: 150 10% 8%;
+      --primary: 246 82% 68%;
+      --primary-foreground: 0 0% 100%;
 
-      --secondary: 155 33% 17%;
-      --secondary-foreground: 152 57% 72%;
+      --secondary: 254 39% 22%;
+      --secondary-foreground: 254 86% 85%;
 
-      --muted: 140 8% 16%;
-      --muted-foreground: 143 5% 65%;
+      --muted: 257 35% 19%;
+      --muted-foreground: 261 12% 68%;
 
-      --accent: 155 33% 17%;
-      --accent-foreground: 152 57% 72%;
+      --accent: 254 39% 22%;
+      --accent-foreground: 254 86% 85%;
 
       --destructive: 358 62% 60%;
       --destructive-foreground: 0 0% 100%;
 
-      --success: 152 57% 72%;
-      --success-foreground: 150 10% 8%;
+      --success: 254 86% 85%;
+      --success-foreground: 261 47% 9%;
 
-      --border: 140 7% 18%;
-      --input: 140 7% 18%;
-      --ring: 157 47% 57%;
+      --border: 255 33% 21%;
+      --input: 255 33% 21%;
+      --ring: 246 82% 68%;
 
       --shadow: 0 0% 0% / 0.32;
     }
   }
 
   :root.dark {
-    --background: 150 10% 8%;
-    --foreground: 90 7% 95%;
+    --background: 261 47% 9%;
+    --foreground: 260 27% 96%;
 
-    --card: 144 8% 12%;
-    --card-gradient: 154 17% 16%;
-    --field-gradient-from: 146 9% 15%;
-    --field-gradient-to: 215 22% 15%;
-    --toggle-track: 147 7% 25%;
+    --card: 259 42% 14%;
+    --card-gradient: 263 50% 19%;
+    --field-gradient-from: 259 33% 16%;
+    --field-gradient-to: 227 30% 17%;
+    --toggle-track: 261 23% 26%;
     --warning: 31 87% 72%;
     --warning-soft: 33 42% 16%;
-    --card-foreground: 90 7% 95%;
+    --card-foreground: 260 27% 96%;
 
-    --primary: 90 7% 95%;
-    --primary-foreground: 150 10% 8%;
+    --primary: 246 82% 68%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 155 33% 17%;
-    --secondary-foreground: 152 57% 72%;
+    --secondary: 254 39% 22%;
+    --secondary-foreground: 254 86% 85%;
 
-    --muted: 140 8% 16%;
-    --muted-foreground: 143 5% 65%;
+    --muted: 257 35% 19%;
+    --muted-foreground: 261 12% 68%;
 
-    --accent: 155 33% 17%;
-    --accent-foreground: 152 57% 72%;
+    --accent: 254 39% 22%;
+    --accent-foreground: 254 86% 85%;
 
     --destructive: 358 62% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 57% 72%;
-    --success-foreground: 150 10% 8%;
+    --success: 254 86% 85%;
+    --success-foreground: 261 47% 9%;
 
-    --border: 140 7% 18%;
-    --input: 140 7% 18%;
-    --ring: 157 47% 57%;
+    --border: 255 33% 21%;
+    --input: 255 33% 21%;
+    --ring: 246 82% 68%;
 
     --shadow: 0 0% 0% / 0.32;
   }
@@ -228,7 +228,7 @@
 .found-onda {
   /* 72 px centrados na ponta do pin (y = 37). */
   position: absolute; left: -14px; top: 1px; width: 72px; height: 72px; border-radius: 50%;
-  border: 2px solid #3FA584; background: rgb(63 165 132 / 0.13);
+  border: 2px solid #C979B8; background: rgb(201 121 184 / 0.13);
   animation: found-onda 2.8s ease-out infinite;
 }
 .found-onda.d2 { animation-delay: 1.4s; }
@@ -276,3 +276,53 @@
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Tema VC — cenário de fundo (src/cenario.tsx): céu de entardecer, sol baixo,
+   prédios ao longe e palmeiras nas laterais. Claro e escuro têm versões
+   próprias; o conteúdo (cartões) fica por cima.
+   --------------------------------------------------------------------------- */
+.cenario {
+  --palmeira: rgb(91 59 134 / 0.62);
+  --palmeira-fundo: rgb(201 121 184 / 0.38);
+}
+.cenario-ceu {
+  background: linear-gradient(180deg, #F4F2F8 0%, #ECE2F8 30%, #F1CDE3 62%, #F9C7B8 84%, #FBD9C6 100%);
+}
+.cenario-sol {
+  bottom: 6vh;
+  width: min(70vmin, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFE6CC 0%, #F8A787 45%, #EE8FA8 100%);
+  box-shadow: 0 0 120px 40px rgb(248 167 135 / 0.45);
+  opacity: 0.85;
+}
+.cenario-predio { fill: rgb(255 255 255 / 0.32); }
+.cenario-janela { fill: rgb(127 166 224 / 0.3); }
+.cenario-chao { background: linear-gradient(180deg, transparent, rgb(91 59 134 / 0.22)); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .cenario {
+    --palmeira: rgb(14 8 25 / 0.92);
+    --palmeira-fundo: rgb(42 24 72 / 0.95);
+  }
+  :root:not(.light) .cenario-ceu {
+    background: linear-gradient(180deg, #150D24 0%, #1E1239 35%, #3A2366 62%, #7A3F86 84%, #C979B8 100%);
+  }
+  :root:not(.light) .cenario-sol { opacity: 0.55; box-shadow: 0 0 140px 50px rgb(238 143 168 / 0.35); }
+  :root:not(.light) .cenario-predio { fill: rgb(94 74 233 / 0.22); }
+  :root:not(.light) .cenario-janela { fill: rgb(238 143 168 / 0.45); }
+  :root:not(.light) .cenario-chao { background: linear-gradient(180deg, transparent, rgb(14 8 25 / 0.6)); }
+}
+:root.dark .cenario {
+  --palmeira: rgb(14 8 25 / 0.92);
+  --palmeira-fundo: rgb(42 24 72 / 0.95);
+}
+:root.dark .cenario-ceu {
+  background: linear-gradient(180deg, #150D24 0%, #1E1239 35%, #3A2366 62%, #7A3F86 84%, #C979B8 100%);
+}
+:root.dark .cenario-sol { opacity: 0.55; box-shadow: 0 0 140px 50px rgb(238 143 168 / 0.35); }
+:root.dark .cenario-predio { fill: rgb(94 74 233 / 0.22); }
+:root.dark .cenario-janela { fill: rgb(238 143 168 / 0.45); }
+:root.dark .cenario-chao { background: linear-gradient(180deg, transparent, rgb(14 8 25 / 0.6)); }
