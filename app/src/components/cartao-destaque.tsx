@@ -4,7 +4,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { AneisMarca } from '@/components/aneis-marca';
 import { FundoCartao, sombraDestaque } from '@/components/card';
 import { Palette, Radii, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { usePaleta, useTheme } from '@/hooks/use-theme';
 
 export type CartaoDestaqueProps = {
   children: ReactNode;
@@ -18,10 +18,11 @@ export type CartaoDestaqueProps = {
  */
 export function CartaoDestaque({ children, style }: CartaoDestaqueProps) {
   const theme = useTheme();
+  const paleta = usePaleta();
 
   return (
     <View style={[styles.cartao, sombraDestaque(theme.shadowStrong), style]}>
-      <FundoCartao de={Palette.graphite} para={Palette.graphiteSoft} />
+      <FundoCartao de={paleta.graphite} para={paleta.graphiteSoft} />
       <AneisMarca />
       {children}
     </View>

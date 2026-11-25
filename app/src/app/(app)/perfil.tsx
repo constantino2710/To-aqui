@@ -17,16 +17,26 @@ import { Icone } from '@/components/icone';
 import { PrimaryButton } from '@/components/primary-button';
 import { SecondaryButton } from '@/components/secondary-button';
 import { Screen } from '@/components/screen';
+import { SegmentedTabs, type SegmentedTabsOpcao } from '@/components/segmented-tabs';
 import { ThemedText } from '@/components/themed-text';
 import { useToast } from '@/components/toast';
-import { Toggle } from '@/components/toggle';
-import { FontSize, JakartaFamilies, Palette, Radii, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { FontSize, JakartaFamilies, Radii, Spacing } from '@/constants/theme';
+import { usePaleta, useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { traduzErroBanco } from '@/lib/db-errors';
 import { removerPushDoAparelho } from '@/lib/push-notifications';
 import { supabase } from '@/lib/supabase';
-import { useThemePreference } from '@/lib/theme-preference';
+import { useThemePreference, type EstiloTema, type ThemeMode } from '@/lib/theme-preference';
+
+const OPCOES_ESTILO: readonly SegmentedTabsOpcao<EstiloTema>[] = [
+  { chave: 'padrao', rotulo: 'Padrão', icone: 'layers' },
+  { chave: 'vc', rotulo: 'VC', icone: 'star' },
+];
+
+const OPCOES_MODO: readonly SegmentedTabsOpcao<ThemeMode>[] = [
+  { chave: 'light', rotulo: 'Claro', icone: 'sun' },
+  { chave: 'dark', rotulo: 'Escuro', icone: 'moon' },
+];
 
 type Perfil = {
   username: string;
@@ -45,8 +55,9 @@ function iniciais(nome: string): string {
 
 export default function PerfilScreen() {
   const theme = useTheme();
+  const paleta = usePaleta();
   const { notificar } = useToast();
-  const { mode, setMode } = useThemePreference();
+  const { estilo, modoPadrao, setMode, setEstilo } = useThemePreference();
   const { session } = useAuth();
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [nome, setNome] = useState('');
@@ -174,7 +185,7 @@ export default function PerfilScreen() {
                     x="36"
                     y="46"
                     textAnchor="middle"
-                    fill={Palette.graphite}
+                    fill={paleta.graphite}
                     fontSize={FontSize.heading}
                     fontFamily={JakartaFamilies[800]}>
                     {iniciais(perfil.full_name)}
@@ -258,19 +269,21 @@ export default function PerfilScreen() {
           </Card>
 
           <Card>
-            <View style={styles.temaLinha}>
-              <View style={styles.temaTextos}>
-                <ThemedText type="smallBold">Tema claro</ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  Use o fundo claro e verde do aplicativo.
-                </ThemedText>
-              </View>
-              <Toggle
-                accessibilityLabel="Ativar tema claro"
-                value={mode === 'light'}
-                onValueChange={(claro) => setMode(claro ? 'light' : 'dark')}
-              />
-            </View>
+            <ThemedText type="smallBold">Tema</ThemedText>
+            <SegmentedTabs
+              opcoes={OPCOES_ESTILO}
+              valor={estilo}
+              onChange={setEstilo}
+            />
+            <AlturaAnimada chave={estilo}>
+              {estilo === 'padrao' && (
+                <SegmentedTabs
+                  opcoes={OPCOES_MODO}
+                  valor={modoPadrao}
+                  onChange={setMode}
+                />
+              )}
+            </AlturaAnimada>
           </Card>
         </>
       )}

@@ -4,7 +4,8 @@ import { Platform } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
 import { PIN } from '@/components/found-logo';
-import { JakartaFamilies, Palette } from '@/constants/theme';
+import { JakartaFamilies, type PaletaApp } from '@/constants/theme';
+import { usePaleta } from '@/hooks/use-theme';
 
 /** O que o ref do Svg oferece para exportar a imagem (PNG em base64). */
 export type QrExportavel = {
@@ -38,7 +39,7 @@ const fonte = (peso: 700 | 800) =>
     ? `${JakartaFamilies[peso]}, 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif`
     : JakartaFamilies[peso];
 
-function geometria(valor: string): QRGeometry | null {
+function geometria(valor: string, Palette: PaletaApp): QRGeometry | null {
   try {
     return buildQR({
       value: valor,
@@ -64,8 +65,9 @@ function geometria(valor: string): QRGeometry | null {
  * qualquer leitor) e o símbolo Pin-QR no centro.
  */
 export function QrFound({ valor, tamanho, moldura, svgRef, accessibilityLabel }: QrFoundProps) {
+  const Palette = usePaleta();
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const geo = useMemo(() => geometria(valor), [valor]);
+  const geo = useMemo(() => geometria(valor, Palette), [valor, Palette]);
   if (!geo) return null;
 
   const vb = geo.viewBox;

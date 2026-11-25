@@ -2,8 +2,8 @@ import { ActivityIndicator, StyleSheet } from 'react-native';
 
 import { Icone, type NomeIcone } from '@/components/icone';
 import { PressableScale } from '@/components/pressable-scale';
-import { Palette, Radii } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Radii } from '@/constants/theme';
+import { usePaleta, useTheme } from '@/hooks/use-theme';
 
 export type IconButtonProps = {
   icone: NomeIcone;
@@ -35,6 +35,7 @@ export function IconButton({
   disabled = false,
 }: IconButtonProps) {
   const theme = useTheme();
+  const paleta = usePaleta();
   const inativo = disabled || loading;
 
   const fundo =
@@ -43,7 +44,7 @@ export function IconButton({
       : variante === 'claro'
         ? theme.backgroundElement
         : variante === 'vidro'
-          ? Palette.graphiteGlass
+          ? paleta.graphiteGlass
           : 'transparent';
   const cor =
     variante === 'escuro'
@@ -51,7 +52,7 @@ export function IconButton({
       : variante === 'perigo'
         ? theme.danger
         : variante === 'vidro'
-          ? Palette.graphite
+          ? paleta.graphite
           : theme.text;
   const borda = variante === 'perigo' ? theme.danger : variante === 'contorno' ? theme.border : undefined;
 

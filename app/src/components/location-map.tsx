@@ -16,9 +16,9 @@ export type LocationMapProps = {
 /** Mapa no padrão visual do Found (ver `lib/mapa-found.ts`). Celular: WebView. */
 export function LocationMap({ pontos, selo }: LocationMapProps) {
   const theme = useTheme();
-  const { mode } = useThemePreference();
+  const { mode, estilo } = useThemePreference();
   if (pontos.length === 0) return null;
-  const html = mapaFoundHtml({ pontos, modo: mode, selo });
+  const html = mapaFoundHtml({ pontos, modo: mode, estilo, selo });
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>

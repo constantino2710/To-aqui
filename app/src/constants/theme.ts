@@ -153,6 +153,79 @@ export const Colors = {
   },
 } as const;
 
+/**
+ * Tema "VC": paleta violeta (Tinta, Violeta, Magenta, Rosa, Pêssego, Coqueiro,
+ * Vidro). Só tem versão clara. Mantém os mesmos nomes da `Palette` para os
+ * componentes que desenham com cores fixas (logo, QR, cartão de destaque).
+ */
+export const PaletteVC = {
+  ...Palette,
+  graphite: '#2A1848',
+  graphiteSoft: '#5B3B86',
+  onGraphiteSoft: '#D9CCF0',
+  graphiteGlass: 'rgba(42, 24, 72, 0.12)',
+  graphiteMuted: 'rgba(42, 24, 72, 0.68)',
+  graphiteLine: 'rgba(42, 24, 72, 0.28)',
+  ink: '#2A1848',
+  sage500: '#C979B8',
+  sage400: '#F8A787',
+  sage700: '#5B3B86',
+  sage100: '#EEE8FB',
+  gray700: '#665F73',
+  gray300: '#ABA4B8',
+  gray200: '#E8E4EF',
+  gray150: '#EAE6F0',
+  gray50: '#F4F2F8',
+  cardTint: '#F3ECFA',
+  fieldFrom: '#F0ECF4',
+  fieldTo: '#E5ECF8',
+  toggleTrack: '#DED9E6',
+  violet: '#5E4AE9',
+  shadow: 'rgba(42, 24, 72, 0.08)',
+  shadowStrong: 'rgba(42, 24, 72, 0.32)',
+  overlay: 'rgba(21, 13, 36, 0.66)',
+} as const;
+
+export type PaletaApp = { [K in keyof typeof Palette]: string };
+
+/** Paleta de cores fixas de cada estilo de tema. */
+export const Paletas: Record<'padrao' | 'vc', PaletaApp> = {
+  padrao: Palette,
+  vc: PaletteVC,
+};
+
+/** Tokens do tema VC (claro, violeta). */
+export const ColorsVC: { [K in keyof typeof Colors.light]: string } = {
+  ...Colors.light,
+  text: PaletteVC.graphite,
+  background: PaletteVC.gray50,
+  cardGradientTo: PaletteVC.cardTint,
+  fieldGradientFrom: PaletteVC.fieldFrom,
+  fieldGradientTo: PaletteVC.fieldTo,
+  toggleTrack: PaletteVC.toggleTrack,
+  backgroundSelected: PaletteVC.gray150,
+  textSecondary: PaletteVC.gray700,
+  brand: PaletteVC.sage700,
+  action: PaletteVC.violet,
+  brandSoft: PaletteVC.sage100,
+  gradientFrom: PaletteVC.sage500,
+  gradientTo: PaletteVC.sage400,
+  success: PaletteVC.sage700,
+  border: PaletteVC.gray200,
+  shadow: PaletteVC.shadow,
+  shadowStrong: PaletteVC.shadowStrong,
+  overlay: PaletteVC.overlay,
+};
+
+/** Os três temas do app: Padrão claro, Padrão escuro e VC. */
+export const Temas: Record<'light' | 'dark' | 'vc', { [K in keyof typeof Colors.light]: string }> = {
+  light: Colors.light,
+  dark: Colors.dark,
+  vc: ColorsVC,
+};
+
+export type TemaId = keyof typeof Temas;
+
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 /**

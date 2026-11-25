@@ -13,14 +13,14 @@ import { useThemePreference } from '@/lib/theme-preference';
  */
 export function LocationMap({ pontos, selo }: LocationMapProps) {
   const theme = useTheme();
-  const { mode } = useThemePreference();
+  const { mode, estilo } = useThemePreference();
   if (pontos.length === 0) return null;
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
       {createElement('iframe', {
         title: 'Mapa das localizações',
-        srcDoc: mapaFoundHtml({ pontos, modo: mode, selo, zoom: true }),
+        srcDoc: mapaFoundHtml({ pontos, modo: mode, estilo, selo, zoom: true }),
         style: { width: '100%', height: '100%', border: 0, display: 'block' },
       })}
     </View>

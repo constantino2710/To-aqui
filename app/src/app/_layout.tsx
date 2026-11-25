@@ -16,7 +16,7 @@ import { useEffect } from 'react';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { ToastProvider } from '@/components/toast';
-import { Colors } from '@/constants/theme';
+import { Temas } from '@/constants/theme';
 import { Motion } from '@/constants/motion';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { ThemePreferenceProvider, useThemePreference } from '@/lib/theme-preference';
@@ -46,13 +46,13 @@ function RootNavigator() {
 }
 
 function RootContent() {
-  const { mode } = useThemePreference();
+  const { mode, tema } = useThemePreference();
 
   // O fundo nativo da janela acompanha o tema do app (e não o do sistema):
   // evita um clarão da cor errada em transições e ao abrir o teclado no Android.
   useEffect(() => {
-    SystemUI.setBackgroundColorAsync(Colors[mode].background).catch(() => {});
-  }, [mode]);
+    SystemUI.setBackgroundColorAsync(Temas[tema].background).catch(() => {});
+  }, [tema]);
 
   return (
     <ThemeProvider value={mode === 'dark' ? DarkTheme : DefaultTheme}>

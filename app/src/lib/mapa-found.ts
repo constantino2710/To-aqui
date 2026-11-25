@@ -1,4 +1,4 @@
-import { Colors, Palette } from '@/constants/theme';
+import { Paletas, Temas, type PaletaApp } from '@/constants/theme';
 
 /**
  * Mapa no padrão visual do Found, gerado como um documento HTML com Leaflet.
@@ -22,6 +22,8 @@ export type PontoMapa = {
 export type OpcoesMapa = {
   pontos: PontoMapa[];
   modo: 'light' | 'dark';
+  /** Estilo de cores do app: Padrão (sálvia) ou VC (violeta). */
+  estilo?: 'padrao' | 'vc';
   /** Selo flutuante no canto (ex.: "Atualizada há 2 min"). */
   selo?: string;
   /** Mostra os botões de zoom (mapas maiores). */
@@ -44,12 +46,14 @@ const ATRIBUICAO =
  * escuro) com o mesmo tom. Mesmos valores no site (finder-site/src/styles.css).
  */
 const FILTRO_CLARO = 'grayscale(1) sepia(0.18) hue-rotate(80deg) saturate(1.3) brightness(1.04) contrast(0.92)';
+/** Tema VC: o mesmo claro, com tom lilás no lugar do sálvia. */
+const FILTRO_VC = 'grayscale(1) sepia(0.22) hue-rotate(225deg) saturate(1.5) brightness(1.04) contrast(0.92)';
 const FILTRO_ESCURO = 'grayscale(1) invert(1) sepia(0.25) hue-rotate(95deg) saturate(1.3) brightness(0.82) contrast(0.88)';
 
 const PIN = 'M24 8c-7.2 0-13 5.6-13 12.6C11 30 24 40 24 40s13-10 13-19.4C37 13.6 31.2 8 24 8z';
 
 // Símbolo do Found em SVG, para o marcador de quem achou o QR.
-const MARCA_SVG = `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${Palette.sage500}"/><stop offset="1" stop-color="${Palette.sage400}"/></linearGradient></defs><path class="found-pin" d="${PIN}" fill="url(#g)"/><rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="${Palette.graphite}"/><rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill="#FFFFFF"/></svg>`;
+const marcaSvg = (Palette: PaletaApp) => `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${Palette.sage500}"/><stop offset="1" stop-color="${Palette.sage400}"/></linearGradient></defs><path class="found-pin" d="${PIN}" fill="url(#g)"/><rect x="18.5" y="14.5" width="11" height="11" rx="3" fill="${Palette.graphite}"/><rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill="#FFFFFF"/></svg>`;
 
 // Ícone de pessoa (traço, no estilo Feather) para o marcador "você".
 const PESSOA_SVG = (cor: string) =>
@@ -59,11 +63,13 @@ const PESSOA_SVG = (cor: string) =>
 const escapar = (texto: string) =>
   texto.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
 
-export function mapaFoundHtml({ pontos, modo, selo, zoom = false }: OpcoesMapa): string {
-  const c = Colors[modo];
+export function mapaFoundHtml({ pontos, modo, estilo = 'padrao', selo, zoom = false }: OpcoesMapa): string {
+  const Palette = Paletas[estilo];
+  const MARCA_SVG = marcaSvg(Palette);
+  const c = Temas[estilo === 'vc' ? 'vc' : modo];
   const escuro = modo === 'dark';
   const tiles = URL_TILES;
-  const filtro = escuro ? FILTRO_ESCURO : FILTRO_CLARO;
+  const filtro = estilo === 'vc' ? FILTRO_VC : escuro ? FILTRO_ESCURO : FILTRO_CLARO;
   // Marcador "você": grafite no claro, claro no escuro (como o botão de ação).
   const pessoaFundo = c.action;
   const pessoaIcone = c.onAction;

@@ -3,11 +3,19 @@
  * https://docs.expo.dev/guides/color-schemes/
  */
 
-import { Colors } from '@/constants/theme';
+import { Paletas, Temas } from '@/constants/theme';
 import { useThemePreference } from '@/lib/theme-preference';
 
+/** Tokens do tema escolhido (Padrão claro, Padrão escuro ou VC). */
 export function useTheme() {
-  const { mode } = useThemePreference();
+  const { tema } = useThemePreference();
 
-  return Colors[mode];
+  return Temas[tema];
+}
+
+/** Cores fixas (logo, QR, cartão de destaque) do estilo escolhido. */
+export function usePaleta() {
+  const { estilo } = useThemePreference();
+
+  return Paletas[estilo];
 }

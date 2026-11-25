@@ -4,7 +4,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-na
 
 import { PIN } from '@/components/found-logo';
 import { Palette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { usePaleta, useTheme } from '@/hooks/use-theme';
 
 /**
  * Decoração dos cartões escuros: anéis concêntricos de "raio de localização"
@@ -13,6 +13,7 @@ import { useTheme } from '@/hooks/use-theme';
  */
 export function AneisMarca() {
   const theme = useTheme();
+  const paleta = usePaleta();
   const gradId = `pin-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
   return (
@@ -35,7 +36,7 @@ export function AneisMarca() {
       {/* Pin da marca no centro dos anéis (centro do pin em 24, 24 → 120, 40). */}
       <G transform="translate(90 10) scale(1.25)">
         <Path d={PIN} fill={`url(#${gradId})`} />
-        <Rect x="18.5" y="14.5" width="11" height="11" rx="3" fill={Palette.graphite} />
+        <Rect x="18.5" y="14.5" width="11" height="11" rx="3" fill={paleta.graphite} />
         <Rect x="21.5" y="17.5" width="5" height="5" rx="1.4" fill={Palette.white} />
       </G>
     </Svg>
